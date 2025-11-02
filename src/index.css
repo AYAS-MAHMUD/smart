@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+ @plugin "daisyui" {
+   themes: light --default;
+ }
+.btn-primary{
+  @apply bg-gradient-to-r from-[#632EE3] to-[#9F62F2] border-none text-white;
+}
+.btn-primary:hover{
+  @apply opacity-90;
+}
+ a.active{
+  border-bottom: 4px solid green;
+ }
