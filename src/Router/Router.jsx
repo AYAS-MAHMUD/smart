@@ -9,6 +9,7 @@ import MyBids from "../MyBid/MyBids";
 import PrivetRoute from "../Provider/PrivetRoute";
 import ProductsDetails from "../component/ProductsDetails";
 import Loading from "../component/Loading";
+import CreateProduct from "../component/CreateProduct";
 
 export const router = createBrowserRouter([
     {
@@ -17,19 +18,24 @@ export const router = createBrowserRouter([
         children:[
             {
                 index : true,
-                element : <Home/>
+                element : <Home/>,
+                hydrateFallbackElement : <Loading></Loading>
             },
             {
                 path : 'allProducts',
-                Component : AllProducts
+                Component : AllProducts,
+                hydrateFallbackElement: <Loading></Loading>,
+                loader : ()=>fetch('http://localhost:3000/product'),
             },
             {
                 path: 'login',
-                Component : Login
+                Component : Login,
+                hydrateFallbackElement : <Loading></Loading>
             },
             {
                 path : 'register',
-                Component : Register
+                Component : Register,
+                hydrateFallbackElement : <Loading></Loading>
             },
             {
                 path : 'myproducts',
@@ -48,6 +54,12 @@ export const router = createBrowserRouter([
                 Component : ProductsDetails,
                 hydrateFallbackElement : <Loading></Loading>,
                 loader : ({params})=>fetch(`http://localhost:3000/product/${params.id}`)
+            },
+            {
+                path : 'createProduct',
+                element : <PrivetRoute>
+                    <CreateProduct></CreateProduct>
+                </PrivetRoute>
             }
             
         ]

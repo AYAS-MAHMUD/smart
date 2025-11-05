@@ -1,14 +1,16 @@
-import React, { use, useState } from 'react';
+import React, {useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link, NavLink } from 'react-router';
-import { AuthContext } from '../Provider/AuthProvider';
+import { useAuth } from '../Hook/useAuth';
+// import { AuthContext } from '../Provider/AuthProvider';
 
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
 
-    const {user,signOutUser} =use(AuthContext)
-
+    // const {user,signOutUser} =use(AuthContext)
+    const {user,signOutUser} = useAuth()
+    console.log(user)
     const handleLogout=()=>{
     signOutUser()
       .then(()=>{
@@ -18,7 +20,7 @@ export default function Navbar() {
         console.log(error)
       })
 
-  }
+      }
   return (
     <header className="w-full bg-white shadow-sm">
       <nav className="container mx-auto px-4 py-3 flex items-center justify-between">
@@ -32,6 +34,7 @@ export default function Navbar() {
           <NavLink to='/allProducts' className="hover:text-green-600 text-md font-semibold">All Products</NavLink>
            <NavLink to='/myproducts' className="hover:text-green-600 text-md font-semibold">My Products</NavLink>
            <NavLink to='/mybids' className="hover:text-green-600 text-md font-semibold">My Bids</NavLink> 
+           <NavLink to='/createProduct' className="hover:text-green-600 text-md font-semibold">Create A Product</NavLink> 
         </div>
         <div className='btn btn-primary'>
             {
@@ -70,9 +73,10 @@ export default function Navbar() {
               <NavLink to='/myproducts' className="hover:text-green-600 border-b py-2 text-md font-semibold">My Products</NavLink>
               <NavLink to='/mybids' className="hover:text-green-600 text-md border-b py-2 font-semibold">My Bids</NavLink>
             <div>
+              
             {
-                user? <div> <button onClick={handleLogout} className=" text-md font-semibold">Log Out</button></div> :
-                        <Link to='/login' className=" text-md font-semibold">Login</Link>
+                user? <div><img className='h-20 w-20 rounded-full' src={user.photoURL} alt="" />  <button onClick={handleLogout} className=" text-md font-semibold">Log Out</button></div> :
+                        <div><Link to='/login' className=" text-md font-semibold">Login</Link></div>
             }  
         </div>
             </div>

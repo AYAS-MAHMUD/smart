@@ -1,14 +1,20 @@
 import React, { use, useEffect, useState } from "react";
 import { AuthContext } from "../Provider/AuthProvider";
 import Swal from "sweetalert2";
+import { motion } from 'framer-motion';
 
 const MyBids = () => {
   const { user } = use(AuthContext);
   const [bid, setBid] = useState([]);
-  console.log(bid);
+  // console.log(bid);
+  // console.log(user?.accessToken);
   useEffect(() => {
     if (user) {
-      fetch(`http://localhost:3000/bids?email=${user?.email}`)
+      fetch(`http://localhost:3000/bids?email=${user?.email}`,{
+        headers : {
+          authurization : `Bearer ${user.accessToken}`
+        }
+      })
         .then((res) => res.json())
         .then((data) => {
           console.log(data);
@@ -52,7 +58,15 @@ const MyBids = () => {
   };
 
   return (
-    <div className="w-11/12 mx-auto">
+    <motion.div initial={{
+      x : -100,
+      opacity: 0
+    }} 
+    animate={{
+      x:100,
+      opacity : 1
+    }}
+    className="w-11/12 mx-auto">
       <div>
         <h1 className="text-center text-4xl font-bold mt-12 mb-5 ">
           My Bids : <span className="text-purple-600">{bid.length}</span>
@@ -111,7 +125,7 @@ const MyBids = () => {
         </div>
         {/* table end*/}
       </div>
-    </div>
+    </motion.div>
   );
 };
 

@@ -2,6 +2,7 @@ import React, { use, useEffect, useRef, useState } from "react";
 import { useLoaderData, useNavigate } from "react-router";
 import { AuthContext } from "../Provider/AuthProvider";
 import Swal from "sweetalert2";
+import axios from "axios";
 
 
 const ProductsDetails = () => {
@@ -35,12 +36,17 @@ const ProductsDetails = () => {
   const [bids,setBids] = useState([])
   console.log(bids)
   useEffect(()=>{
-    fetch(`http://localhost:3000/product/bids/${_id}`)
-    .then(res=>res.json())
-    .then(data=>{
-      // console.log("Bids for this product",data)
-      setBids(data)
+    axios.get(`http://localhost:3000/product/bids/${_id}`)
+    .then(res =>{
+      console.log('after axios get',data)
+      setBids(res.data)
     })
+    // fetch(`http://localhost:3000/product/bids/${_id}`)
+    // .then(res=>res.json())
+    // .then(data=>{
+    //   // console.log("Bids for this product",data)
+    //   setBids(data)
+    // })
   },[_id])
   const handleBidSubmit = (e) => {
     e.preventDefault();
